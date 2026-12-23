@@ -30,12 +30,12 @@ public class Rider {
     private int reservedSlots = 0;
 
     @Column(name = "created_at",nullable = false,updatable = false)
-    private Instant created_at;
+    private Instant createdAt;
 
     @PrePersist
     public void prePersist()
     {
-        if(this.created_at == null) this.created_at = Instant.now();
+        if(this.createdAt == null) this.createdAt = Instant.now();
     }
 
     public int getAvailabelCapacity()

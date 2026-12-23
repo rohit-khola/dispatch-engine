@@ -47,6 +47,8 @@ public class RestaurantService {
         restaurant.setLatitude(latitude);
         restaurant.setLongitude(longitude);
 
+        restaurantRepository.save(restaurant);
+
         return restaurant;
     }
 

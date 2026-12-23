@@ -39,6 +39,8 @@ public class RiderService {
         rider.setActiveOrders(0);
         rider.setReservedSlots(0);
 
+        riderRepository.save(rider);
+
         return rider;
     }
 
