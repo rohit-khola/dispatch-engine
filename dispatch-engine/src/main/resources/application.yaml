@@ -10,8 +10,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
-    show-sql: true
-    open-in-view: false
+      show-sql: true
+      open-in-view: false
 
   flyway:
     enabled: true
@@ -27,6 +27,19 @@ spring:
     port: 5672
     username: ${RABBITMQ_USERNAME}
     password: ${RABBITMQ_PASSWORD}
+
+    publisher-confirm-type: correlated
+    publisher-returns: true
+
+    template:
+      mandatory: true
+
+    listener:
+      simple:
+        concurrency: 4
+        max-concurrency: 8
+        prefetch: 10
+        acknowledge-mode: auto
 
 server:
   port: 8080
@@ -45,3 +58,13 @@ app:
   jwt:
     secret: ${JWT_SECRET}
     expiration: 86400
+
+  eval:
+    enabled: ${EVAL_ENABLED:false}
+
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET}
+
+  ai:
+    api-key: ${OPENAI_API_KEY}
+    model: ${OPENAI_MODEL:gpt-4.1-mini}
